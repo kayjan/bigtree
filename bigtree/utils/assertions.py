@@ -210,12 +210,7 @@ def assert_dataframe_no_duplicate_children(
         )
         duplicate_check = duplicate_check[duplicate_check["count"] > 1]
     else:
-        try:
-            import polars as pl
-        except ImportError:  # pragma: no cover
-            from unittest.mock import MagicMock
-
-            pl = MagicMock()
+        import polars as pl
 
         data_check = data.unique(subset=[child_col, parent_col]).filter(
             pl.col(child_col).is_in(pl.col(parent_col).implode())
