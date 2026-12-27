@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from collections import OrderedDict
 from typing import TypeVar
 
@@ -7,13 +5,6 @@ from bigtree.node import node
 from bigtree.tree.construct.dataframes import dataframe_to_tree_by_relation
 from bigtree.tree.construct.strings import add_path_to_tree
 from bigtree.utils import assertions, exceptions
-
-try:
-    import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
 
 __all__ = [
     "list_to_tree",
@@ -119,6 +110,8 @@ def list_to_tree_by_relation(
     Returns:
         Node
     """
+    import pandas as pd
+
     assertions.assert_length_not_empty(relations, "Path list", "relations")
 
     relation_data = pd.DataFrame(relations, columns=["parent", "child"])

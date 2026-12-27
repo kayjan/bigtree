@@ -1,23 +1,13 @@
 from __future__ import annotations
 
-from typing import Any, Mapping, TypeVar
+from typing import TYPE_CHECKING, Any, Mapping, TypeVar
 
 from bigtree.node import dagnode
 from bigtree.utils import assertions, common, exceptions, iterators
 
-try:
+if TYPE_CHECKING:
     import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
-
-try:
     import pydot
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pydot = MagicMock()
 
 __all__ = ["dag_to_list", "dag_to_dict", "dag_to_dataframe", "dag_to_dot"]
 
@@ -138,6 +128,8 @@ def dag_to_dataframe(
     Returns:
         pandas DataFrame of DAG information
     """
+    import pandas as pd
+
     dag = dag.copy()
     data_list: list[dict[str, Any]] = []
 
@@ -220,6 +212,8 @@ def dag_to_dot(
     Returns:
         pydot object of DAG
     """
+    import pydot
+
     # Get style
     graph_style = dict(bgcolor=bg_colour) if bg_colour else {}
     node_style = dict(style="filled", fillcolor=node_colour) if node_colour else {}

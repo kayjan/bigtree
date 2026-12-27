@@ -2,18 +2,14 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from typing import Any, Iterable, Mapping, TypeVar
+from typing import TYPE_CHECKING, Any, Iterable, Mapping, TypeVar
 
 from bigtree.node import node
 from bigtree.tree import search
 from bigtree.utils import assertions, constants, exceptions
 
-try:
+if TYPE_CHECKING:
     import rich
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    rich = MagicMock()
 
 
 __all__ = [
@@ -519,6 +515,8 @@ def rich_to_tree(
         Returns:
             label and style (if label is rich.text.Text and has style)
         """
+        import rich
+
         if isinstance(label, rich.text.Text):
             return label.plain, label.style
         else:

@@ -1,16 +1,12 @@
 from __future__ import annotations
 
-from typing import Any, Collection, Mapping, TypeVar
+from typing import TYPE_CHECKING, Any, Collection, Mapping, TypeVar
 
 from bigtree.node import dagnode
 from bigtree.utils import assertions, common, exceptions
 
-try:
+if TYPE_CHECKING:
     import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
 
 __all__ = ["list_to_dag", "dict_to_dag", "dataframe_to_dag"]
 

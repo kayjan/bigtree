@@ -3,15 +3,6 @@ from typing import Any, Callable, Iterable, TypeVar
 from bigtree.node import basenode, dagnode, node
 from bigtree.utils import exceptions, iterators
 
-try:
-    import re
-
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    re = MagicMock()
-
-
 __all__ = [
     "findall",
     "find",
@@ -156,6 +147,8 @@ def find_name(
         Search result
     """
     if regex:
+        import re
+
         pattern = re.compile(name)
         return find(
             tree, lambda _node: bool(re.search(pattern, _node.node_name)), max_depth
@@ -192,6 +185,8 @@ def find_names(
         Search results
     """
     if regex:
+        import re
+
         pattern = re.compile(name)
         return findall(
             tree, lambda _node: bool(re.search(pattern, _node.node_name)), max_depth
