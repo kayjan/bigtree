@@ -2,16 +2,13 @@ from __future__ import annotations
 
 import copy
 import functools
-from typing import Any, Callable, Literal, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, Literal, TypeVar
 
 from bigtree._plugins import register_tree_plugins
 from bigtree.node import basenode, binarynode, node
 
-try:
+if TYPE_CHECKING:
     import matplotlib.pyplot as plt
-except ImportError:  # pragma: no cover
-    plt = None
-
 
 BaseNodeT = TypeVar("BaseNodeT", bound=basenode.BaseNode)
 BinaryNodeT = TypeVar("BinaryNodeT", bound=binarynode.BinaryNode)

@@ -22,6 +22,7 @@ from tests.tree.export.test_stdout import (
 from tests.tree.test_helper import EXPECTED_TREE_NODE_DIFF
 
 LOCAL = Constants.LOCAL
+PATCH_UUID_PATH = "uuid.uuid4"
 
 
 class TestTree:
@@ -495,7 +496,7 @@ class TestTreeExport:
         assert actual == expected, f"Expected\n{expected}\nReceived\n{actual}"
 
     @staticmethod
-    @patch("bigtree.tree.export.html.uuid.uuid4")
+    @patch(PATCH_UUID_PATH)
     def test_to_html(mock_uuid4, tree_tree):
         mock_uuid4.return_value.hex = "123456"
         html_str = tree_tree.to_html()

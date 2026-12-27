@@ -1,16 +1,20 @@
+from __future__ import annotations
+
 import operator
 import re
-from typing import Any, Callable, List, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, TypeVar
 
 from bigtree.node import basenode
 
 try:
-    from lark import Token, Transformer
+    from lark import Transformer
 except ImportError:  # pragma: no cover
     from unittest.mock import MagicMock
 
-    Token = MagicMock()
     Transformer = MagicMock()
+
+if TYPE_CHECKING:
+    from lark import Token
 
 
 T = TypeVar("T", bound=basenode.BaseNode)
@@ -121,11 +125,11 @@ class QueryTransformer(Transformer):  # type: ignore
         return list(args)
 
     @staticmethod
-    def string(args: List[Token]) -> Any:
+    def string(args: list[Token]) -> Any:
         return args[0][1:-1]
 
     @staticmethod
-    def number(args: List[Token]) -> Any:
+    def number(args: list[Token]) -> Any:
         val = args[0]
         try:
             return int(val)

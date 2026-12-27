@@ -3,14 +3,6 @@ from typing import Any
 import bigtree.tree.studio.utils as studio_utils
 from bigtree.tree.studio.actions.action import Action
 
-try:
-    import ast
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    ast = MagicMock()
-
-
 __all__ = ["ActionEditAttr"]
 
 
@@ -20,6 +12,8 @@ class ActionEditAttr(Action):
 
     def _run(self) -> None:
         """Edit attribute of node, implements for bigtree tree in-place. Textual tree data only maintains path_name"""
+        import ast
+
         try:
             kv_pairs = [kv.strip().split("=") for kv in self.value.split(",")]
             kv_pairs_eval = [(k, ast.literal_eval(v)) for k, v in kv_pairs]

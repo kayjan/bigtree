@@ -54,7 +54,9 @@ Example Terminal layout:
 ```
 """
 
-from typing import List, Optional
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import bigtree.tree.studio.actions as actions
 import bigtree.tree.studio.utils as studio_utils
@@ -62,43 +64,18 @@ from bigtree.tree.studio.screens import Details, Help, Prompt
 from bigtree.tree.tree import Tree as BTTree
 from bigtree.utils import exceptions
 
-try:
-    import json
-
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    json = MagicMock()
-
-try:
-    import time
-
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    time = MagicMock()
-
-try:
-    import argparse
-
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    argparse = MagicMock()
-
-try:
-    from textual.app import App, ComposeResult
-    from textual.containers import Horizontal
-    from textual.widgets import Footer, Header, Static, Tree
+if TYPE_CHECKING:
+    from textual.app import ComposeResult
+    from textual.widgets import Tree
     from textual.widgets._tree import TreeNode
 
+try:
+    from textual.app import App
+
 except ImportError:  # pragma: no cover
     from unittest.mock import MagicMock
 
-    App = ComposeResult = MagicMock()
-    Horizontal = MagicMock()
-    Footer = Header = Static = Tree = MagicMock()
-    TreeNode = MagicMock()
+    App = MagicMock()
 
 
 __all__ = ["run_app"]
@@ -118,17 +95,22 @@ class Studio(App):  # type: ignore[misc]
     BINDINGS = studio_utils.BINDINGS
 
     def __init__(self, tree: BTTree, depth: int = 2):
+        import time
+
         super().__init__()
         self.bt_tree = tree
         self.depth = depth
 
-        self.textual_tree: Optional[Tree] = None
+        self.textual_tree: Tree | None = None
         self._last_node = None
         self._last_click_time = time.time()
-        self.search_matches: List[TreeNode] = []
+        self.search_matches: list[TreeNode] = []
         self.search_index: int = 0
 
     def compose(self) -> ComposeResult:
+        from textual.containers import Horizontal
+        from textual.widgets import Footer, Header, Static, Tree
+
         yield Header()
         yield Details()
         with Horizontal():
@@ -137,20 +119,28 @@ class Studio(App):  # type: ignore[misc]
         yield Footer()
 
     def on_mount(self) -> None:
+        from textual.widgets import Tree
+
         self.title = "Bigtree Studio"
         self.theme = "textual-dark"
         self.textual_tree = self.query_one(Tree)
         studio_utils.populate_textual_tree(self.bt_tree, self.textual_tree, self.depth)
 
     def _update_details(self, textual_node: TreeNode) -> None:
+        from textual.widgets import Static
+
         details = self.query_one("#details", Static)
         attr_details = studio_utils.update_details(self.bt_tree, textual_node)
         details.update(attr_details)
 
-    def _get_selected(self) -> Optional[TreeNode]:
+    def _get_selected(self) -> TreeNode | None:
         return self.textual_tree.cursor_node
 
     def on_tree_node_selected(self, event: Tree.NodeSelected) -> None:
+        import time
+
+        from textual.widgets._tree import TreeNode
+
         event_node: TreeNode = event.node
         # Keep expand/collapse state
         if event_node.is_expanded:
@@ -188,7 +178,7 @@ class Studio(App):  # type: ignore[misc]
         self.push_screen(Prompt("Add sibling node"), self._add_sibling)
 
     @exceptions.safe_action
-    def _add_sibling(self, value: Optional[str]) -> None:
+    def _add_sibling(self, value: str | None) -> None:
         sel = self._get_selected()
         actions.ActionAddSibling(self.bt_tree, sel, value).run()
 
@@ -200,7 +190,7 @@ class Studio(App):  # type: ignore[misc]
         self.push_screen(Prompt("Rename node"), self._rename_node)
 
     @exceptions.safe_action
-    def _rename_node(self, value: Optional[str]) -> None:
+    def _rename_node(self, value: str | None) -> None:
         sel = self._get_selected()
         actions.ActionRenameNode(self.bt_tree, sel, value).run()
         self._update_details(sel)
@@ -217,7 +207,7 @@ class Studio(App):  # type: ignore[misc]
         )
 
     @exceptions.safe_action
-    def _edit_attr(self, value: Optional[str]) -> None:
+    def _edit_attr(self, value: str | None) -> None:
         sel = self._get_selected()
         actions.ActionEditAttr(self.bt_tree, sel, value).run()
         self._update_details(sel)
@@ -232,7 +222,7 @@ class Studio(App):  # type: ignore[misc]
         )
 
     @exceptions.safe_action
-    def _search(self, value: Optional[str]) -> None:
+    def _search(self, value: str | None) -> None:
         if not value:
             return
 
@@ -277,7 +267,7 @@ class Studio(App):  # type: ignore[misc]
         self.push_screen(Prompt("Save tree"), self._save_as)
 
     @exceptions.safe_action
-    def _save_as(self, value: Optional[str]) -> None:
+    def _save_as(self, value: str | None) -> None:
         actions.ActionSaveAs(self.bt_tree, value=value).run()
         self.notify(
             f"Saved to {value}", title="Save Successful", severity="information"
@@ -288,6 +278,9 @@ class Studio(App):  # type: ignore[misc]
 
 
 def run_app_cli() -> None:
+    import argparse
+    import json
+
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "file",

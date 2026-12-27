@@ -1,16 +1,18 @@
-try:
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
     from textual.app import ComposeResult
-    from textual.containers import Vertical
+    from textual.widgets import Input
+
+try:
     from textual.screen import ModalScreen
-    from textual.widgets import Input, Label, Static
 
 except ImportError:  # pragma: no cover
     from unittest.mock import MagicMock
 
-    ComposeResult = MagicMock()
-    Vertical = MagicMock()
     ModalScreen = MagicMock()
-    Input = Label = Static = MagicMock()
 
 
 class Prompt(ModalScreen[str]):  # type: ignore[misc]
@@ -54,6 +56,9 @@ class Prompt(ModalScreen[str]):  # type: ignore[misc]
         self.result: str | None = None
 
     def compose(self) -> ComposeResult:
+        from textual.containers import Vertical
+        from textual.widgets import Input, Label, Static
+
         if self.additional_context:
             yield Vertical(
                 Label(self.title),

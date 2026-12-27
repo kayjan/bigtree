@@ -12,6 +12,9 @@ from typing import (
 )
 
 if TYPE_CHECKING:
+    import pandas as pd
+    import pydot
+
     from bigtree.node import dagnode
 
     T = TypeVar("T", bound=dagnode.DAGNode)
@@ -19,25 +22,12 @@ if TYPE_CHECKING:
 
 from bigtree.node import dagnode
 
-try:
-    import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
-
-try:
-    import pydot
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pydot = MagicMock()
-
 class DAG:
 
     _plugins: dict[str, Callable[..., Any]] = {}
     construct_kwargs: dict[str, Any] = dict()
 
+    def __init__(self, dag: dagnode.DAGNode): ...
     @classmethod
     def register_plugins(
         cls,

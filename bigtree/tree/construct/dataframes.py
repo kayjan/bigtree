@@ -1,25 +1,16 @@
 from __future__ import annotations
 
-from typing import Any, TypeVar
+import sys
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from bigtree.node import node as _node
 from bigtree.tree.construct.dictionaries import add_dict_to_tree_by_name
 from bigtree.tree.construct.strings import add_path_to_tree
 from bigtree.utils import assertions, common
 
-try:
+if TYPE_CHECKING:
     import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
-
-try:
     import polars as pl
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pl = MagicMock()
 
 __all__ = [
     "add_dataframe_to_tree_by_path",
@@ -487,7 +478,12 @@ def _infer_root_node(
     Returns:
         root node
     """
-    if isinstance(data, pd.DataFrame):
+    if "pandas" in sys.modules:
+        import pandas as pd
+    else:
+        pd = None
+
+    if pd and isinstance(data, pd.DataFrame):
         root_names = set(data[data[parent_col].isnull()][child_col])
         root_names.update(
             set(data[parent_col].dropna()) - set(data[child_col].dropna())

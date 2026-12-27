@@ -269,3 +269,25 @@ def optional_dependencies_vis(
         return func(*args, **kwargs)
 
     return wrapper
+
+
+def optional_dependencies_ipython(
+    func: Callable[..., T],
+) -> Callable[..., T]:  # pragma: no cover
+    """
+    This is a decorator which can be used to import optional pyvis dependency. It will raise an ImportError if the
+    module is not found.
+    """
+
+    @wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) -> T:
+        try:
+            from IPython.display import HTML, display  # noqa: F401
+        except ImportError:
+            raise ImportError(
+                "IPython not available. Please perform a\n\n"
+                "pip install IPython\n\nto install required dependencies"
+            ) from None
+        return func(*args, **kwargs)
+
+    return wrapper

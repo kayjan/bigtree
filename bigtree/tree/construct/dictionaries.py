@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from typing import Any, Mapping, TypeVar
 
 from bigtree.node import node

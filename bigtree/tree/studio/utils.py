@@ -1,18 +1,14 @@
-from typing import Any
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
 
 from bigtree.node import node
 from bigtree.tree import tree
 from bigtree.utils import common
 
-try:
+if TYPE_CHECKING:
     from textual.widgets import Tree
     from textual.widgets._tree import TreeNode
-
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    Tree = MagicMock()
-    TreeNode = MagicMock()
 
 
 __all__ = [

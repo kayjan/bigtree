@@ -1,23 +1,12 @@
 from __future__ import annotations
 
+import sys
 from typing import TYPE_CHECKING, Any, Collection, Iterable, Mapping, Sequence
 
-try:
-    import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
-
-try:
-    import polars as pl
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pl = MagicMock()
-
-
 if TYPE_CHECKING:
+    import pandas as pd
+    import polars as pl
+
     from bigtree.node.basenode import BaseNode
     from bigtree.node.dagnode import DAGNode
     from bigtree.node.node import Node
@@ -164,6 +153,13 @@ def assert_dataframe_no_duplicate_attribute(
         id_col: column of data that is unique, can be name or path
         attribute_cols: columns of data containing node attribute information
     """
+    try:
+        import pandas as pd
+    except ImportError:  # pragma: no cover
+        from unittest.mock import MagicMock
+
+        pd = MagicMock()
+
     if pd and isinstance(data, pd.DataFrame):
         data_check = data[[id_col] + attribute_cols].astype(str).drop_duplicates()
         duplicate_check = (
@@ -196,6 +192,11 @@ def assert_dataframe_no_duplicate_children(
         child_col: column of data containing child name information
         parent_col: column of data containing parent name information
     """
+    if "pandas" in sys.modules:
+        import pandas as pd
+    else:
+        pd = None
+
     # Filter for child nodes that are parent of other nodes
     if pd and isinstance(data, pd.DataFrame):
         data_check = data[[child_col, parent_col]].drop_duplicates()
@@ -209,6 +210,8 @@ def assert_dataframe_no_duplicate_children(
         )
         duplicate_check = duplicate_check[duplicate_check["count"] > 1]
     else:
+        import polars as pl
+
         data_check = data.unique(subset=[child_col, parent_col]).filter(
             pl.col(child_col).is_in(pl.col(parent_col).implode())
         )

@@ -2,35 +2,16 @@ from __future__ import annotations
 
 import collections
 import re
-from typing import Any, Callable, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, TypeVar
 
 from bigtree.node import node
 from bigtree.tree.export.stdout import yield_tree
 from bigtree.utils import assertions, common, constants, exceptions
 
-try:
-    import pydot
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pydot = MagicMock()
-
-try:
-    from PIL import Image, ImageDraw, ImageFont
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    Image = ImageDraw = ImageFont = MagicMock()
-
-try:
+if TYPE_CHECKING:
     import matplotlib as mpl
-    from matplotlib.colors import Normalize
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    mpl = MagicMock()
-    Normalize = MagicMock()
-
+    import pydot
+    from PIL import Image, ImageFont
 
 __all__ = [
     "tree_to_dot",
@@ -158,6 +139,8 @@ def tree_to_dot(
     Returns:
         Dot object of tree
     """
+    import pydot
+
     # Get style
     graph_style = dict(bgcolor=bg_colour) if bg_colour else {}
     node_style = dict(style="filled", fillcolor=node_colour) if node_colour else {}
@@ -227,6 +210,8 @@ def tree_to_dot(
 def _load_font(
     font_family: str | None = None, font_size: int = 12
 ) -> ImageFont.truetype:
+    from PIL import ImageFont
+
     if not font_family:
         from urllib.request import urlopen
 
@@ -308,6 +293,15 @@ def tree_to_pillow_graph(
     Returns:
         Pillow object of tree, in graph format
     """
+    try:
+        import matplotlib as mpl
+    except ImportError:  # pragma: no cover
+        from unittest.mock import MagicMock
+
+        mpl = MagicMock()
+
+    from PIL import Image, ImageDraw
+
     use_cmap = isinstance(rect_fill, mpl.colors.Colormap)
     if use_cmap and rect_cmap_attr is None:
         raise ValueError(
@@ -354,6 +348,8 @@ def tree_to_pillow_graph(
 
     cmap_dict = {}
     if use_cmap:
+        from matplotlib.colors import Normalize
+
         norm = Normalize(vmin=min(cmap_range), vmax=max(cmap_range))
         cmap_range_list = [norm(c) for c in cmap_range]
         cmap_colour_list = rect_fill(cmap_range_list)  # type: ignore
@@ -482,6 +478,8 @@ def tree_to_pillow(
     Returns:
         Pillow object of tree, in condensed text format
     """
+    from PIL import Image, ImageDraw
+
     # Initialize font
     font = _load_font(font_family, font_size)
 

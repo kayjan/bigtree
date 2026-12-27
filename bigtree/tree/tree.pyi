@@ -15,6 +15,15 @@ from bigtree.node import node as _node
 from bigtree.utils import constants
 
 if TYPE_CHECKING:
+    import matplotlib as mpl
+    import matplotlib.pyplot as plt
+    import pandas as pd
+    import polars as pl
+    import pydot
+    import pyvis
+    import rich
+    from PIL import Image
+
     from bigtree.node import basenode, binarynode, dagnode
 
     BaseNodeT = TypeVar("BaseNodeT", bound=basenode.BaseNode)
@@ -23,67 +32,12 @@ if TYPE_CHECKING:
     NodeT = TypeVar("NodeT", bound=_node.Node)
     Tr = TypeVar("Tr", bound=Tree)
 
-try:
-    import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
-
-try:
-    import polars as pl
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pl = MagicMock()
-
-try:
-    import matplotlib.pyplot as plt
-except ImportError:  # pragma: no cover
-    plt = None
-
-try:
-    import rich
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    rich = MagicMock()
-
-try:
-    import pydot
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pydot = MagicMock()
-
-try:
-    from PIL import Image, ImageDraw, ImageFont
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    Image = ImageDraw = ImageFont = MagicMock()
-
-try:
-    import matplotlib as mpl
-    from matplotlib.colors import Normalize
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    mpl = MagicMock()
-    Normalize = MagicMock()
-
-try:
-    import pyvis
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pyvis = MagicMock()
-
 class Tree:
 
     _plugins: dict[str, Callable[..., Any]] = {}
     construct_kwargs: dict[str, Any] = dict()
 
+    def __init__(self, root: NodeT): ...
     @classmethod
     def register_plugins(
         cls,

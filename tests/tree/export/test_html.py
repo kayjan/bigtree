@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 from bigtree.tree import export
 
-PATCH_UUID_PATH = "bigtree.tree.export.html.uuid.uuid4"
+PATCH_UUID_PATH = "uuid.uuid4"
 
 
 class TestTreeToHtml:

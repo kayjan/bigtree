@@ -4,19 +4,7 @@ from typing import Any, Iterable, TypeVar
 
 from bigtree.node import node
 from bigtree.tree.export._html import TREE_HTML_TEMPLATE
-
-try:
-    import json
-    import uuid
-
-    from IPython.display import HTML, display
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    uuid = MagicMock()
-    HTML = MagicMock()
-    display = MagicMock()
-
+from bigtree.utils import exceptions
 
 __all__ = [
     "iprint_tree",
@@ -26,6 +14,7 @@ __all__ = [
 T = TypeVar("T", bound=node.Node)
 
 
+@exceptions.optional_dependencies_ipython
 def iprint_tree(
     tree: T,
     **kwargs: Any,
@@ -61,6 +50,8 @@ def iprint_tree(
         tree: tree to display
         **kwargs: refer to ``tree_to_html`` for list of parameters
     """
+    from IPython.display import HTML, display
+
     tree_html = tree_to_html(
         tree,
         **kwargs,
@@ -117,6 +108,9 @@ def tree_to_html(
     Returns:
         HTML string to display
     """
+    import json
+    import uuid
+
     from bigtree.tree.export import tree_to_nested_dict
 
     tree_id = f"tree_{uuid.uuid4().hex[:6]}"

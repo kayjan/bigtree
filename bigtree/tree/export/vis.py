@@ -1,18 +1,13 @@
 from __future__ import annotations
 
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from bigtree.node import node
 from bigtree.tree.export.stdout import yield_tree
 from bigtree.utils import constants, exceptions, plot
 
-try:
+if TYPE_CHECKING:
     import pyvis
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pyvis = MagicMock()
-
 
 __all__ = [
     "tree_to_vis",

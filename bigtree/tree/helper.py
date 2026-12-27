@@ -1,15 +1,13 @@
-from typing import Any, Iterable, TypeVar
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, Iterable, TypeVar
 
 from bigtree.node import basenode, binarynode, node
 from bigtree.tree import construct, export, search
 from bigtree.utils import assertions, exceptions, iterators
 
-try:
+if TYPE_CHECKING:
     import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
 
 __all__ = [
     "clone_tree",
@@ -354,6 +352,8 @@ def get_tree_diff_dataframe(
     Returns:
         Dataframe of tree differences
     """
+    import pandas as pd
+
     if not attr_list:
         attr_list = []
     if tree.sep != other_tree.sep:

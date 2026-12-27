@@ -1,15 +1,12 @@
-from typing import Any, TypeVar
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from bigtree.node import basenode
 from bigtree.utils import exceptions, iterators
 
-try:
+if TYPE_CHECKING:
     import matplotlib.pyplot as plt
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    plt = MagicMock()
-
 
 __all__ = [
     "reingold_tilford",
@@ -109,6 +106,8 @@ def plot_tree(
         tree_node: tree to plot
         ax: axes to add Figure to
     """
+    import matplotlib.pyplot as plt
+
     if ax:
         fig = ax.get_figure()
     else:

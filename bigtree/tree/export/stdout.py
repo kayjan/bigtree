@@ -1,17 +1,12 @@
 from __future__ import annotations
 
-from typing import Any, Callable, Iterable, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, Iterable, TypeVar
 
 from bigtree.node import node
 from bigtree.utils import common, constants, exceptions
 
-try:
+if TYPE_CHECKING:
     import rich
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    rich = MagicMock()
-
 
 __all__ = [
     "print_rich",

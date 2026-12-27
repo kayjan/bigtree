@@ -1,24 +1,13 @@
 from __future__ import annotations
 
-from typing import TypeVar
+from typing import TYPE_CHECKING, TypeVar
 
 from bigtree.node import node
 from bigtree.utils import common, exceptions
 
-try:
+if TYPE_CHECKING:
     import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
-
-try:
     import polars as pl
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pl = MagicMock()
-
 
 __all__ = [
     "tree_to_dataframe",
@@ -83,6 +72,8 @@ def tree_to_dataframe(
     Returns:
         pandas DataFrame containing tree information
     """
+    import pandas as pd
+
     data_list = []
 
     def _recursive_append(_node: T) -> None:
@@ -180,6 +171,8 @@ def tree_to_polars(
     Returns:
         polars DataFrame containing tree information
     """
+    import polars as pl
+
     data_list = []
 
     def _recursive_append(_node: T) -> None:
