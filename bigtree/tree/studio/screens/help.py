@@ -1,18 +1,20 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import bigtree.tree.studio.utils as studio_utils
 
-try:
+if TYPE_CHECKING:
     from textual.app import ComposeResult
-    from textual.containers import Vertical
+    from textual.widgets import Input, Static
+
+try:
     from textual.screen import ModalScreen
-    from textual.widgets import Input, Label, Rule, Static
 
 except ImportError:  # pragma: no cover
     from unittest.mock import MagicMock
 
-    ComposeResult = MagicMock()
-    Vertical = MagicMock()
     ModalScreen = MagicMock()
-    Input = Label = Rule = Static = MagicMock()
 
 
 class Help(ModalScreen[str]):  # type: ignore[misc]
@@ -50,6 +52,9 @@ class Help(ModalScreen[str]):  # type: ignore[misc]
     """
 
     def compose(self) -> ComposeResult:
+        from textual.containers import Vertical
+        from textual.widgets import Label, Rule, Static
+
         yield Vertical(
             Label("Keyboard Shortcuts", classes="title"),
             Rule(line_style="ascii"),
@@ -59,6 +64,8 @@ class Help(ModalScreen[str]):  # type: ignore[misc]
 
     @staticmethod
     def _build_help() -> list[Static]:
+        from textual.widgets import Static
+
         widgets = []
 
         for section, bindings in studio_utils.HELP.items():

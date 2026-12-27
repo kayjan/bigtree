@@ -1,12 +1,11 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from bigtree.tree import tree
 
-try:
+if TYPE_CHECKING:
     from textual.widgets._tree import TreeNode
-
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    Static = MagicMock()
 
 
 class Action:  # pragma: no cover

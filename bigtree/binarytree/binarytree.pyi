@@ -6,42 +6,22 @@ from bigtree.node import node as _node
 from bigtree.tree.tree import Tree
 
 if TYPE_CHECKING:
+    import matplotlib.pyplot as plt
+    import pandas as pd
+    import polars as pl
+    import rich
+
     from bigtree.node import binarynode
 
     NodeT = TypeVar("NodeT", bound=_node.Node)
     BinaryNodeT = TypeVar("BinaryNodeT", bound=binarynode.BinaryNode)
-
-try:
-    import pandas as pd
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pd = MagicMock()
-
-try:
-    import polars as pl
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    pl = MagicMock()
-
-try:
-    import matplotlib.pyplot as plt
-except ImportError:  # pragma: no cover
-    plt = None
-
-try:
-    import rich
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    rich = MagicMock()
 
 class BinaryTree(Tree):
 
     _plugins: dict[str, Callable[..., Any]] = {}
     construct_kwargs: dict[str, Any] = dict()
 
+    def __init__(self, root: binarynode.BinaryNode): ...
     @classmethod
     def from_dataframe(
         cls,

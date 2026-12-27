@@ -1,15 +1,12 @@
-from typing import Any
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
 
 from bigtree.tree import tree
 from bigtree.tree.studio.actions.action import Action
 
-try:
+if TYPE_CHECKING:
     from textual.widgets._tree import TreeNode
-
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    TreeNode = MagicMock()
 
 
 __all__ = ["ActionSearch"]

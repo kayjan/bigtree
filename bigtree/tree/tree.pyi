@@ -37,6 +37,7 @@ class Tree:
     _plugins: dict[str, Callable[..., Any]] = {}
     construct_kwargs: dict[str, Any] = dict()
 
+    def __init__(self, root: NodeT): ...
     @classmethod
     def register_plugins(
         cls,
