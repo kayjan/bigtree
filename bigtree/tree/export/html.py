@@ -4,6 +4,7 @@ from typing import Any, Iterable, TypeVar
 
 from bigtree.node import node
 from bigtree.tree.export._html import TREE_HTML_TEMPLATE
+from bigtree.utils import exceptions
 
 __all__ = [
     "iprint_tree",
@@ -13,6 +14,7 @@ __all__ = [
 T = TypeVar("T", bound=node.Node)
 
 
+@exceptions.optional_dependencies_ipython
 def iprint_tree(
     tree: T,
     **kwargs: Any,

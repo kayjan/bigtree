@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sys
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from bigtree.node import node as _node
@@ -477,9 +478,12 @@ def _infer_root_node(
     Returns:
         root node
     """
-    import pandas as pd
+    if "pandas" in sys.modules:
+        import pandas as pd
+    else:
+        pd = None
 
-    if isinstance(data, pd.DataFrame):
+    if pd and isinstance(data, pd.DataFrame):
         root_names = set(data[data[parent_col].isnull()][child_col])
         root_names.update(
             set(data[parent_col].dropna()) - set(data[child_col].dropna())

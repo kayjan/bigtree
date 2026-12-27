@@ -15,6 +15,8 @@ to speed up initial import times.
 - Pre-commit hooks: Updated versions.
 ### Fixed:
 - Stubs: Signature for tree.query.
+- Constructor: Add constructor methods to pyi files (binarytree, dag, tree).
+- Misc: Docstring typos and grammar.
 
 ## [1.5.3] - 2026-07-17
 ### Added:

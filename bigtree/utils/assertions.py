@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sys
 from typing import TYPE_CHECKING, Any, Collection, Iterable, Mapping, Sequence
 
 if TYPE_CHECKING:
@@ -191,12 +192,10 @@ def assert_dataframe_no_duplicate_children(
         child_col: column of data containing child name information
         parent_col: column of data containing parent name information
     """
-    try:
+    if "pandas" in sys.modules:
         import pandas as pd
-    except ImportError:  # pragma: no cover
-        from unittest.mock import MagicMock
-
-        pd = MagicMock()
+    else:
+        pd = None
 
     # Filter for child nodes that are parent of other nodes
     if pd and isinstance(data, pd.DataFrame):

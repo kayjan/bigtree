@@ -106,12 +106,7 @@ def plot_tree(
         tree_node: tree to plot
         ax: axes to add Figure to
     """
-    try:
-        import matplotlib.pyplot as plt
-    except ImportError:  # pragma: no cover
-        from unittest.mock import MagicMock
-
-        plt = MagicMock()
+    import matplotlib.pyplot as plt
 
     if ax:
         fig = ax.get_figure()
