@@ -70,14 +70,6 @@ if TYPE_CHECKING:
     from textual.widgets._tree import TreeNode
 
 try:
-    import time
-
-except ImportError:  # pragma: no cover
-    from unittest.mock import MagicMock
-
-    time = MagicMock()
-
-try:
     from textual.app import App
 
 except ImportError:  # pragma: no cover
@@ -103,6 +95,8 @@ class Studio(App):  # type: ignore[misc]
     BINDINGS = studio_utils.BINDINGS
 
     def __init__(self, tree: BTTree, depth: int = 2):
+        import time
+
         super().__init__()
         self.bt_tree = tree
         self.depth = depth
@@ -143,6 +137,8 @@ class Studio(App):  # type: ignore[misc]
         return self.textual_tree.cursor_node
 
     def on_tree_node_selected(self, event: Tree.NodeSelected) -> None:
+        import time
+
         from textual.widgets._tree import TreeNode
 
         event_node: TreeNode = event.node
