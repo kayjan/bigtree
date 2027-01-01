@@ -273,8 +273,9 @@ def find_relative_paths(
             )
         if path_list[0] == tree.root.node_name:
             path_list[0] = "."
-        result = find_relative_paths(tree.root, sep.join(path_list))
-        return result
+        return find_relative_paths(
+            tree.root, sep.join(path_list), min_count=min_count, max_count=max_count
+        )
     path_name = path_name.rstrip(sep).lstrip(sep)
     path_list = path_name.split(sep)
     wildcard_indicator = "*" in path_name
