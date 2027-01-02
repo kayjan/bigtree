@@ -291,6 +291,18 @@ class TestSearch(unittest.TestCase):
                 actual == expected
             ), f"Expected find_relative_paths to return {expected}, received {actual}"
 
+    def test_find_relative_paths_sep_leading_count_limits(self):
+        with pytest.raises(exceptions.SearchError):
+            search.find_relative_paths(self.b, "/a/*", min_count=3)
+        assert search.find_relative_paths(self.b, "/a/*", min_count=2, max_count=2) == (
+            self.b,
+            self.c,
+        )
+
+    def test_find_relative_path_sep_leading_multiple_matches(self):
+        with pytest.raises(exceptions.SearchError):
+            search.find_relative_path(self.b, "/a/*")
+
     def test_find_relative_paths_sep_trailing(self):
         inputs = [self.b, self.c, self.d, self.e, self.f, self.g, self.h]
         expected_ans = [self.a, self.a, self.b, self.b, self.c, self.e, self.e]
